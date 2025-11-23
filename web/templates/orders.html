@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Заказы - Delivery Bot System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📦 Заказы</h1>
+    <a href="/export-orders/" class="btn btn-success">📥 Экспорт в Excel</a>
+</div>
+
+<div class="filters">
+    <a href="/orders/" class="filter-btn {% if not status_filter %}active{% endif %}">Все</a>
+    <a href="/orders/?status=new" class="filter-btn {% if status_filter == 'new' %}active{% endif %}">Новые</a>
+    <a href="/orders/?status=confirmed" class="filter-btn {% if status_filter == 'confirmed' %}active{% endif %}">Подтвержденные</a>
+    <a href="/orders/?status=preparing" class="filter-btn {% if status_filter == 'preparing' %}active{% endif %}">Готовятся</a>
+    <a href="/orders/?status=delivering" class="filter-btn {% if status_filter == 'delivering' %}active{% endif %}">Доставляются</a>
+    <a href="/orders/?status=completed" class="filter-btn {% if status_filter == 'completed' %}active{% endif %}">Завершенные</a>
+</div>
+
+<table class="orders-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Клиент</th>
+            <th>Телефон</th>
+            <th>Адрес</th>
+            <th>Дата доставки</th>
+            <th>Сумма</th>
+            <th>Статус</th>
+            <th>Создан</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>#{{ order.id }}</td>
+            <td>{{ order.user.name }}</td>
+            <td>{{ order.user.phone }}</td>
+            <td>{{ order.delivery_address|truncatewords:5 }}</td>
+            <td>{{ order.delivery_date }} {{ order.delivery_time }}</td>
+            <td>{{ order.total_amount|floatformat:0 }} сум</td>
+            <td><span class="badge badge-{{ order.status.value }}">{{ order.status.value }}</span></td>
+            <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8" class="text-center">Заказов не найдено</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Аналитика - Delivery Bot System{% endblock %}
+
+{% block content %}
+<h1>📈 Аналитика</h1>
+
+<div class="stats-grid">
+    <div class="stat-card stat-card-large">
+        <h3>Общая выручка</h3>
+        <p class="stat-number">{{ total_revenue|floatformat:0 }} сум</p>
+    </div>
+</div>
+
+<div class="dashboard-card">
+    <h2>Заказы по статусам</h2>
+    <div class="chart-container">
+        {% for status, count in orders_by_status.items %}
+        <div class="chart-bar">
+            <div class="chart-label">{{ status }}</div>
+            <div class="chart-value">
+                <div class="chart-fill" style="width: {{ count }}%"></div>
+                <span>{{ count }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная - Delivery Bot System{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>🚀 Система автоматизации доставки</h1>
+    <p>Комплексное решение для ресторанов и кафе</p>
+    <a href="/catalog/" class="btn btn-primary">Перейти в каталог</a>
+</div>
+
+<section class="features">
+    <h2>Возможности системы</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <span class="feature-icon">🤖</span>
+            <h3>Telegram Бот</h3>
+            <p>Прием заказов 24/7 через удобного бота</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">🛒</span>
+            <h3>Корзина</h3>
+            <p>Удобное оформление и управление заказами</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">📊</span>
+            <h3>Аналитика</h3>
+            <p>Статистика продаж и популярные товары</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">🌐</span>
+            <h3>Мультиязычность</h3>
+            <p>Поддержка русского и узбекского языков</p>
+        </div>
+    </div>
+</section>
+
+<section class="categories">
+    <h2>Популярные категории</h2>
+    <div class="categories-grid">
+        {% for category in categories %}
+        <a href="/catalog/?category={{ category.id }}" class="category-card">
+            <span class="category-emoji">{{ category.emoji }}</span>
+            <h3>{{ category.name }}</h3>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="products">
+    <h2>Новые товары</h2>
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card">
+            {% if product.photo_url %}
+            <img src="{{ product.photo_url }}" alt="{{ product.name }}">
+            {% else %}
+            <div class="product-no-image">📦</div>
+            {% endif %}
+            <h3>{{ product.name }}</h3>
+            <p class="product-price">{{ product.price|floatformat:0 }} сум</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

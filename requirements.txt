@@ -1,0 +1,19 @@
+# Bot
+aiogram==3.3.0
+aioredis==2.0.1
+
+# Web
+django==5.0
+django-crispy-forms==2.1
+
+# Database
+sqlalchemy==2.0.23
+alembic==1.13.0
+psycopg2-binary==2.9.9
+
+# Utils
+python-dotenv==1.0.0
+pillow==10.1.0
+qrcode==7.4.2
+openpyxl==3.1.2
+loguru==0.7.2

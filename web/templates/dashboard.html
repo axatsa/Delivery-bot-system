@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Дашборд - Delivery Bot System{% endblock %}
+
+{% block content %}
+<h1>📊 Дашборд</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Всего заказов</h3>
+        <p class="stat-number">{{ total_orders }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Новых заказов</h3>
+        <p class="stat-number">{{ new_orders }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Пользователей</h3>
+        <p class="stat-number">{{ total_users }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Товаров</h3>
+        <p class="stat-number">{{ total_products }}</p>
+    </div>
+</div>
+
+<div class="dashboard-row">
+    <div class="dashboard-card">
+        <h2>Активность</h2>
+        <p>Заказов сегодня: <strong>{{ today_orders }}</strong></p>
+        <p>Заказов за неделю: <strong>{{ week_orders }}</strong></p>
+    </div>
+</div>
+
+<div class="dashboard-card">
+    <h2>Последние заказы</h2>
+    <table class="orders-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Клиент</th>
+                <th>Сумма</th>
+                <th>Статус</th>
+                <th>Дата</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in recent_orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.user.name }}</td>
+                <td>{{ order.total_amount|floatformat:0 }} сум</td>
+                <td><span class="badge badge-{{ order.status.value }}">{{ order.status.value }}</span></td>
+                <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
